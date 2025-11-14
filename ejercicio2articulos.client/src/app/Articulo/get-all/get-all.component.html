@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+    <h2>Gestión de Artículos</h2>
+
+    <div class="d-flex align-items-center flex-wrap">
+      <label class="fw-bold me-2">Convertir precios a:</label>
+
+      <select class="form-select me-2" style="width: 180px;"
+              [(ngModel)]="paisSeleccionado" (change)="onCambioConversion()">
+        <option value="MX">México (MXN)</option>
+        <option value="US">EE.UU. (USD)</option>
+        <option value="ES">España (EUR)</option>
+      </select>
+
+      <input type="date" class="form-control me-3" style="width: 180px;"
+             [(ngModel)]="fechaSeleccionada" (change)="onCambioConversion()">
+
+      <button class="btn btn-primary" (click)="nuevo()">Nuevo Artículo</button>
+    </div>
+  </div>
+
+  <table class="table table-bordered table-striped text-center align-middle shadow-sm">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Moneda</th>
+        <th>Fecha Registro</th>
+        <th>Imagen</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let art of articulos">
+        <td>{{ art.idArticulo }}</td>
+        <td>{{ art.nombre }}</td>
+        <td>{{ art.descripcion }}</td>
+        <td>{{ convertirPrecio(art.precio) }}</td>
+        <td>{{ simboloMoneda }}</td>
+        <td>{{ art.fechaRegistro | date:'MM/dd/yy' }}</td>
+        <td>
+          <img *ngIf="art.imagen"
+               [src]="'data:image/jpeg;base64,' + art.imagen"
+               width="60"
+               height="60"
+               style="object-fit: cover; border-radius: 5px;">
+        </td>
+        <td>
+          <button class="btn btn-warning me-1" (click)="editar(art.idArticulo)">Editar</button>
+          <button class="btn btn-danger" (click)="eliminar(art.idArticulo)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
